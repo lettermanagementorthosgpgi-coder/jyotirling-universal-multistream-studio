@@ -1,0 +1,22 @@
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:1.22.0
+    restart: unless-stopped
+    ports:
+      - "1935:1935"
+    volumes:
+      - ./relay/mediamtx.yml:/mediamtx.yml:ro
+
+  controller:
+    build:
+      context: ./relay
+    restart: unless-stopped
+    depends_on:
+      - mediamtx
+    env_file:
+      - .env
+    environment:
+      PORT: "8080"
+      OUTPUTS_JSON: ${OUTPUTS_JSON:-[]}
+    ports:
+      - "127.0.0.1:8080:8080"
