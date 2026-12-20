@@ -4,51 +4,50 @@ A modular, mobile-first control panel and self-hostable relay for sending one li
 
 ## Project status
 
-**Scaffold / planning stage — not production-ready.** The repository currently contains architecture and safety guidance only. No streaming service has been deployed, and no platform account has been connected.
+**Relay Controller MVP scaffold added on a feature branch — not yet runtime-tested or production-ready.** The repository has a mobile dashboard scaffold, architecture notes, a Docker Compose relay stack, and an authenticated controller. No relay has been deployed and no platform account has been connected.
 
 ## Intended flow
 
-1. An Android broadcaster sends one RTMP feed to the relay's private ingest endpoint.
-2. MediaMTX receives and exposes the live input internally.
-3. A relay controller starts/stops FFmpeg fan-out to selected destinations.
-4. The mobile-friendly dashboard reports relay state and per-destination status.
+1. An Android broadcaster sends one RTMP feed to the relay's private ingest path.
+2. MediaMTX receives the live input.
+3. The authenticated controller checks that the mobile publisher is active, then starts one FFmpeg output process per configured destination.
+4. The dashboard will later report relay state and per-destination status.
 
-GitHub hosts the source code and project documentation. **GitHub Pages / GitHub Actions are not used as a 24/7 video relay.** A continuously running relay needs a suitable server. A free hosting tier may sleep, impose bandwidth/runtime limits, or prohibit sustained streaming; a one-hour free session cannot be promised until a provider is tested.
+GitHub hosts source code and documentation. **GitHub Pages / GitHub Actions are not a 24/7 video relay.** A continuously running relay needs a suitable server. Free hosting may sleep, impose bandwidth/runtime limits, or prohibit sustained streaming; a one-hour free session cannot be promised until a provider is tested.
 
-## Planned destinations
+## Intended destinations
 
 - YouTube Live
 - Facebook Page Live
 - Instagram Live (only where the account has Live Producer / RTMP access)
 - Rumble
-- Future RTMP/RTMPS destinations through a generic custom-output adapter
+- Future RTMP/RTMPS destinations through a generic output configuration
 
-Platform API integrations, OAuth flows, and automatic event creation are separate future work. Generic RTMP output is the initial integration path where each platform permits it.
+Platform OAuth, event creation, and metadata automation are separate future work. The current relay path uses RTMP/RTMPS publish URLs and keys stored only on the relay host.
 
 ## Security rules
 
-- Never commit stream keys, OAuth tokens, passwords, or .env files.
+- Never commit stream keys, OAuth tokens, passwords, or the real `.env` file.
 - Keep destination credentials on the relay host in environment variables or a secret manager.
-- The public dashboard must never display or return raw keys.
-- Use HTTPS and authenticated control endpoints before exposing the controller to the internet.
-- Rotate any stream key that has been exposed publicly.
+- The dashboard must never display or return raw keys.
+- The controller API is bound to localhost in the initial Compose file. Do not expose it publicly without HTTPS and additional access controls.
+- The RTMP ingest path is a secret URL component; keep it private and rotate it if disclosed.
 - Do not put credentials in GitHub Actions logs, issue reports, screenshots, or this repository.
 
-## Repository layout (planned)
+## Repository layout
 
-- web/ — mobile-first dashboard
-- relay/ — relay controller and container configuration
-- config/platforms.example.json — safe destination metadata template
-- docs/ — architecture, deployment, and platform setup notes
+- `web/` — mobile-first dashboard scaffold
+- `relay/` — MediaMTX configuration and Node.js controller
+- `docker-compose.yml` — local relay stack
+- `.env.example` — safe environment template (no credentials)
+- `config/platforms.example.json` — safe destination metadata template
+- `docs/` — architecture and deployment notes
 
-## Development roadmap
+## Current MVP limitations
 
-1. Establish a secure relay architecture and mobile dashboard.
-2. Add MediaMTX ingest and a controller with authenticated start/stop/status endpoints.
-3. Add FFmpeg fan-out with per-destination health reporting and restart handling.
-4. Test YouTube and Facebook first, then verify Instagram and Rumble account-specific RTMP eligibility.
-5. Evaluate low-cost/free relay hosting and measure real upload bandwidth before promising simultaneous 720p/1080p output.
+- FFmpeg stream-copy only; source codecs must be accepted by each destination.
+- No automatic reconnect/backoff, transcoding profiles, or dashboard integration yet.
+- FFmpeg process state is not proof that a platform accepted or is broadcasting the stream.
+- No one-hour uptime or free-hosting claim until tested on a real host.
 
-## Local development
-
-The application is not yet ready to deploy. Follow the documentation as it is added; do not enter real stream keys into example files.
+See [Relay Controller MVP](docs/RELAY-CONTROLLER.md) for setup and limitations.
