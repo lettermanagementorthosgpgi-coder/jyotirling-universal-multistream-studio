@@ -139,8 +139,13 @@ const server = http.createServer(async (req, res) => {
     if (starting || children.size) return send(res, 409, { error: "Relay is already starting or running." });
     if (!outputs.length) return send(res, 400, { error: "No destinations are configured on the server." });
     starting = true;
+    const generation = ++startGeneration;
     try {
       await probeInput();
+      if (generation !== startGeneration) {
+        starting = false;
+        return send(res, 409, { error: "Start request was cancelled." });
+      }
       for (const output of outputs) startOutput(output);
       starting = false;
       return send(res, 202, { ok: true, message: "Output processes launched. Check each destination in status.", status: snapshot() });
@@ -151,6 +156,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (req.method === "POST" && req.url === "/api/stop") {
+    startGeneration += 1;
     stopAll();
     starting = false;
     return send(res, 200, { ok: true, status: snapshot() });
