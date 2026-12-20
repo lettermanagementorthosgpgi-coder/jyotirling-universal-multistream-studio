@@ -26,6 +26,8 @@ try {
 }
 if (!Array.isArray(configuredOutputs)) fail("OUTPUTS_JSON must be a JSON array.");
 
+if (configuredOutputs.length > 10) fail("A maximum of 10 destinations is supported in this MVP.");
+const outputNames = new Set();
 const outputs = configuredOutputs.map((item, index) => {
   if (!item || typeof item.name !== "string" || typeof item.url !== "string") {
     fail(`Output ${index + 1} must contain string name and url fields.`);
@@ -37,7 +39,7 @@ const outputs = configuredOutputs.map((item, index) => {
 });
 
 const children = new Map();
-let starting = false;
+let starting = false;\nlet startGeneration = 0;
 
 function safeEqual(a, b) {
   const aa = Buffer.from(a);
