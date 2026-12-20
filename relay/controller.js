@@ -32,6 +32,8 @@ const outputs = configuredOutputs.map((item, index) => {
   if (!item || typeof item.name !== "string" || typeof item.url !== "string") {
     fail(`Output ${index + 1} must contain string name and url fields.`);
   }
+  if (outputNames.has(item.name)) fail(`Output name must be unique: ${item.name}`);
+  outputNames.add(item.name);
   let parsed;
   try { parsed = new URL(item.url); } catch { fail(`Output ${index + 1} has an invalid URL.`); }
   if (!["rtmp:", "rtmps:"].includes(parsed.protocol)) fail(`Output ${index + 1} must use RTMP or RTMPS.`);
