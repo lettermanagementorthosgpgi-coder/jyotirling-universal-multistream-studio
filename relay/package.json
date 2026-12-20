@@ -1,0 +1,13 @@
+{
+  "name": "jyotirling-universal-relay-controller",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Server-side controller for a private MediaMTX ingest and FFmpeg multi-destination relay",
+  "main": "controller.js",
+  "scripts": {
+    "start": "node controller.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
