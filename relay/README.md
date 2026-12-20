@@ -1,11 +1,14 @@
 # Relay service
 
-This directory will contain the server-side controller and deployment files.
+The initial relay controller MVP is now present on the `feature/relay-controller` branch.
 
-Planned components:
+Components:
 
-- MediaMTX: private RTMP ingest and internal playback/read path.
-- Controller: authenticated lifecycle and status API.
-- FFmpeg: fan-out to selected RTMP/RTMPS destinations.
+- MediaMTX: RTMP ingest on port 1935.
+- Node.js controller: bearer-token protected start, stop, status, and health endpoints.
+- FFmpeg: one stream-copy process per configured RTMP/RTMPS destination.
+- Docker Compose: starts MediaMTX and the controller together.
 
-No runnable relay is included yet. The next implementation milestone is a minimal controller with input readiness checks, secret redaction, independent output status, and safe start/stop behavior. Do not deploy an unauthenticated control API or expose stream keys in browser code.
+See [Relay Controller MVP](../docs/RELAY-CONTROLLER.md) for the private environment setup and API details.
+
+Important: this is an early scaffold and has not yet been runtime-tested. Keep controller port 8080 private. Never commit `.env` or share stream keys. FFmpeg running does not prove a destination platform accepted the stream.
