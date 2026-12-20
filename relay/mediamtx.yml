@@ -8,4 +8,4 @@ webrtc: no
 srt: no
 
 paths:
-  all_others:
+  all_others: {}
