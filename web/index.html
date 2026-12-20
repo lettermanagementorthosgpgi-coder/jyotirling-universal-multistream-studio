@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Jyotirling Universal Multistream Studio</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#29364b;--muted:#9aa9bd;--text:#f3f6fb;--accent:#79c5a3}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+    main{max-width:760px;margin:auto;padding:24px 16px 48px}.top{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+    .mark{width:46px;height:46px;border-radius:14px;background:#183b36;display:grid;place-items:center;font-size:23px}
+    h1{font-size:clamp(22px,5vw,30px);line-height:1.2;margin:0}h2{font-size:18px;margin:0 0 12px}
+    .muted{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+    .status{display:inline-flex;align-items:center;gap:8px;border:1px solid #66552c;color:#f1d58d;background:#332b19;padding:6px 10px;border-radius:999px;font-size:13px}
+    .dot{width:8px;height:8px;border-radius:50%;background:#e6b94f}.platforms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .platform{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0e1727}
+    .platform strong{display:block}.platform small{color:var(--muted)}
+    .notice{border-left:3px solid var(--accent);padding:4px 0 4px 12px;color:var(--muted)}
+    a{color:#9edbc2}footer{font-size:13px;color:var(--muted);margin-top:24px}
+    @media(max-width:420px){.platforms{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<main>
+  <header class="top"><div class="mark" aria-hidden="true">📡</div><div><h1>Jyotirling Universal Multistream Studio</h1><div class="muted">One mobile camera · multiple live destinations</div></div></header>
+  <section class="panel">
+    <div class="status"><span class="dot"></span> Setup in progress — not connected</div>
+    <p class="notice">This is the first dashboard shell. Live controls will appear only after the secure relay service is implemented and connected.</p>
+  </section>
+  <section class="panel">
+    <h2>Platform destinations</h2>
+    <div class="platforms">
+      <div class="platform"><strong>YouTube Live</strong><small>Not configured</small></div>
+      <div class="platform"><strong>Facebook Page</strong><small>Not configured</small></div>
+      <div class="platform"><strong>Instagram Live</strong><small>RTMP eligibility to verify</small></div>
+      <div class="platform"><strong>Rumble</strong><small>Not configured</small></div>
+      <div class="platform"><strong>Custom RTMP</strong><small>Future platform support</small></div>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>Build status</h2>
+    <p>Phase 1: repository and architecture scaffold created.</p>
+    <p>Next: secure relay controller, private ingest, FFmpeg output manager, and real per-platform health checks.</p>
+    <p class="muted">No stream keys are stored in this page. Do not enter credentials here.</p>
+  </section>
+  <footer>Jyotirling Universal Multistream Studio · Public source code · Relay not yet deployed</footer>
+</main>
+</body>
+</html>
