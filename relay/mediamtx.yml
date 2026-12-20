@@ -4,7 +4,10 @@ rtmp: yes
 rtmpAddress: :1935
 
 hls: no
-webrtc: no
+webrtc: yes
+webrtcAddress: :8889
+webrtcLocalUDPAddress: :8189
+webrtcAllowOrigins: ["*"]
 srt: no
 
 paths:
