@@ -41,7 +41,8 @@ const outputs = configuredOutputs.map((item, index) => {
 });
 
 const children = new Map();
-let starting = false;\nlet startGeneration = 0;
+let starting = false;
+let startGeneration = 0;
 
 function safeEqual(a, b) {
   const aa = Buffer.from(a);
@@ -78,7 +79,7 @@ function snapshot() {
 function probeInput() {
   return new Promise((resolve, reject) => {
     const child = spawn("ffprobe", [
-      "-v", "error", "-show_entries", "stream=codec_type", "-of", "csv=p=0", INPUT_URL
+      "-v", "error", "-show_entries", "stream=codec_type", "-of", "csv=p=0", "-read_intervals", "%+1", INPUT_URL
     ], { stdio: ["ignore", "pipe", "ignore"] });
     let output = "";
     const timer = setTimeout(() => {
