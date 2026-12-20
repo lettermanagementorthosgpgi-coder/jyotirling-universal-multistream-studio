@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "notice": "Template only. Never add stream keys or tokens to this file.",
+  "destinations": [
+    {
+      "id": "youtube",
+      "name": "YouTube Live",
+      "enabled": false,
+      "protocol": "rtmps",
+      "credentialEnv": [
+        "YOUTUBE_RTMP_URL",
+        "YOUTUBE_STREAM_KEY"
+      ]
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook Page Live",
+      "enabled": false,
+      "protocol": "rtmps",
+      "credentialEnv": [
+        "FACEBOOK_RTMP_URL",
+        "FACEBOOK_STREAM_KEY"
+      ]
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram Live",
+      "enabled": false,
+      "protocol": "rtmps",
+      "credentialEnv": [
+        "INSTAGRAM_RTMP_URL",
+        "INSTAGRAM_STREAM_KEY"
+      ],
+      "requirements": "Account must have Instagram Live Producer / RTMP access."
+    },
+    {
+      "id": "rumble",
+      "name": "Rumble",
+      "enabled": false,
+      "protocol": "rtmp-or-rtmps",
+      "credentialEnv": [
+        "RUMBLE_RTMP_URL",
+        "RUMBLE_STREAM_KEY"
+      ]
+    }
+  ],
+  "customDestinations": []
+}
